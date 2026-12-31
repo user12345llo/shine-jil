@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#090D19">
+  <title>Beleg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>if (window.tailwind) tailwind.config = { corePlugins: { preflight: false } };</script>
+  <style>
+:root {
+  --navy: #090D19;
+  --burgundy: #461B27;
+  --gold: #C9A96E;
+  --champagne: #F1DFBD;
+  --ivory: #FFF8ED;
+  --rose: #C88F99;
+  --winter: #A8B9CE;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --editorial: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --hand: "Caveat", "Segoe Script", cursive;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--navy); }
+body {
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-weight: 300;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #090D19 0%, #10162a 22%, #1c1220 48%, var(--burgundy) 66%, #0d1122 84%, #090D19 100%);
+}
+canvas { display: block; }
+
+.scene { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+#night, #card, #letter, #midnight { display: flex; align-items: center; justify-content: center; }
+#sky, #story { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.opening, #midnight > div:last-child { position: relative; z-index: 10; text-align: center; padding-inline: 1.5rem; }
+.inline-block { display: inline-block; }
+#sky, #story, #card, #letter { padding-top: 6vh; padding-bottom: 6vh; }
+
+
+.atmosphere { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+#snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.grain { position: absolute; inset: -60px; background-image: var(--noise); opacity: .07; animation: grain 1.2s steps(5) infinite; }
+.leak { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; mix-blend-mode: screen; opacity: .12; animation: drift 24s ease-in-out infinite alternate; }
+.leak-a { top: -35vmax; right: -30vmax; background: radial-gradient(circle, var(--gold), transparent 65%); }
+.leak-b { bottom: -40vmax; left: -30vmax; background: radial-gradient(circle, var(--rose), transparent 65%); animation-delay: -12s; }
+.frost {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 0 0, rgba(220,235,255,.22), transparent 28%),
+    radial-gradient(ellipse at 100% 0, rgba(220,235,255,.16), transparent 24%),
+    radial-gradient(ellipse at 0 100%, rgba(220,235,255,.14), transparent 24%),
+    radial-gradient(ellipse at 100% 100%, rgba(220,235,255,.2), transparent 28%);
+  animation: breathe 9s ease-in-out infinite;
+}
+
+
+.rise { opacity: 0; animation: rise 2.8s var(--d) cubic-bezier(.2,.6,.2,1) forwards; }
+.reveal { opacity: 0; translate: 0 34px; transition: opacity 2s var(--d, 0s) ease, translate 2s var(--d, 0s) cubic-bezier(.2,.6,.2,1); }
+.reveal.in { opacity: 1; translate: 0 0; }
+.kicker { font-family: var(--editorial); font-style: italic; color: var(--champagne); font-size: clamp(.95rem, 2.4vw, 1.2rem); margin-bottom: 2rem; text-align: center; padding: 0 1rem; }
+
+
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.moon {
+  position: absolute; top: 9%; right: 13%; width: clamp(54px, 8vw, 96px); aspect-ratio: 1; border-radius: 50%;
+  box-shadow: inset -18px 8px 0 0 var(--champagne);
+  filter: drop-shadow(0 0 26px rgba(241,223,189,.65));
+  rotate: -18deg;
+}
+.cloud { position: absolute; height: 90px; width: 55vw; border-radius: 50%; background: rgba(168,185,206,.16); filter: blur(28px); animation: cloud 50s linear infinite alternate; }
+.cloud-1 { top: 11%; left: 40%; }
+.cloud-2 { top: 27%; left: -15%; animation-duration: 70s; opacity: .7; }
+.constellation { position: absolute; top: 11%; left: 9%; width: clamp(70px, 10vw, 140px); opacity: .55; }
+.constellation path { fill: none; stroke: var(--winter); stroke-width: .35; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 9s 5s ease forwards; }
+.constellation circle { fill: var(--ivory); animation: twinkle 3.4s ease-in-out infinite; }
+.constellation circle:nth-child(even) { animation-delay: -1.7s; }
+.town { position: absolute; bottom: 0; left: 0; width: 100%; height: min(38vh, 300px); }
+.town .window { animation: candle 4s ease-in-out infinite; filter: drop-shadow(0 0 5px #ffbf69); }
+.fog { position: absolute; bottom: -8%; left: -20%; width: 140%; height: 30%; background: radial-gradient(ellipse, rgba(168,185,206,.26), transparent 68%); filter: blur(20px); animation: cloud 28s ease-in-out infinite alternate; }
+.opening { margin-bottom: 14vh; text-shadow: 0 0 30px rgba(9,13,25,.9); }
+.date { font-family: var(--serif); font-weight: 300; font-size: clamp(1.7rem, 6.6vw, 5rem); letter-spacing: .02em; line-height: 1.1; color: var(--champagne); }
+.sub { font-family: var(--editorial); font-style: italic; font-size: clamp(1rem, 2.6vw, 1.45rem); margin-top: 1rem; color: var(--winter); }
+.whisper { font-family: var(--serif); font-size: clamp(1.2rem, 3vw, 1.75rem); margin: 3rem auto 0; max-width: 34rem; min-height: 3em; line-height: 1.5; }
+.whisper span { opacity: 0; transition: opacity .9s; }
+.whisper span.on { opacity: 1; }
+
+
+.terminal { width: min(1100px, 96vw); border-block: 1px solid rgba(201,169,110,.28); padding: 12px 0; }
+#asciiSky { width: 100%; }
+
+
+.theatre { width: min(960px, 94vw, 128vh); aspect-ratio: 16 / 9; border: 3px double var(--gold); box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+#storyCanvas { width: 100%; height: 100%; }
+.caption { min-height: 3.2em; max-width: 34rem; margin-top: 1.4rem; padding: 0 1rem; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 3vw, 1.7rem); color: var(--champagne); }
+.hand { font-family: var(--hand); font-size: 1.7rem; }
+@media (max-width: 699px) { .theatre { width: min(96vw, 52vh); aspect-ratio: 4 / 5; } }
+
+
+.vintage { width: min(880px, 94vw); padding: 14px; rotate: 1.2deg; background: var(--noise), var(--champagne); background-blend-mode: soft-light; box-shadow: 0 30px 80px rgba(0,0,0,.55); border: 1px solid var(--gold); }
+.vintage-art { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(#111a33, #3a2740 68%, #6d3a42); border: 3px double var(--gold); }
+.vintage-art .town { height: 68%; }
+.print { font-family: var(--editorial); letter-spacing: .34em; font-size: clamp(.7rem, 2.3vw, 1.1rem); }
+.print-top { position: absolute; top: 12%; width: 100%; text-align: center; color: var(--champagne); opacity: 0; transition: opacity 4s 1.5s; }
+.vintage-foot .print { opacity: 0; transition: opacity 4s 3s; text-align: center; }
+.vintage.in .print { opacity: .85; }
+.vintage-foot { display: grid; grid-template-columns: 56px 1fr 70px; align-items: center; gap: 10px; color: var(--burgundy); padding: 14px 6px 2px; }
+.envelope { width: 100%; fill: var(--ivory); stroke: var(--burgundy); stroke-width: 1.5; rotate: -7deg; }
+.envelope circle { fill: #8e2a3c; stroke: none; }
+.for-you { rotate: -8deg; text-align: right; }
+.pine { position: absolute; top: -4%; width: 30%; height: 34%; pointer-events: none;
+  background: repeating-linear-gradient(62deg, transparent 0 5px, #1d3a30 5px 7px, transparent 7px 11px);
+  clip-path: polygon(0 0, 100% 8%, 62% 28%, 88% 44%, 42% 48%, 54% 76%, 14% 66%, 0 100%);
+  transform-origin: top left; animation: sway 8s ease-in-out infinite alternate;
+}
+.pine-l { left: 0; }
+.pine-r { right: 0; scale: -1 1; }
+.hidden-heart { position: absolute; bottom: 3.5%; left: 17%; width: 11px; fill: var(--rose); opacity: .5; }
+
+
+.paper {
+  position: relative; width: min(700px, 94vw); padding: clamp(2rem, 7vw, 4.5rem);
+  background: var(--noise), radial-gradient(ellipse at 50% 40%, #fffaf0, #f4e6c9);
+  background-blend-mode: soft-light, normal;
+  color: #3b2229; box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 60px rgba(150,110,60,.18);
+  font-family: var(--hand); font-size: clamp(1.32rem, 3.4vw, 1.6rem); line-height: 1.55;
+}
+#letterText p { margin-bottom: 1.05em; white-space: pre-line; }
+#letterText .rest { visibility: hidden; }
+#letterText .typing::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-right: -1px; background: var(--burgundy); vertical-align: middle; animation: blink 1s steps(1) infinite; }
+.gold-star { position: absolute; top: 22px; right: 28px; color: var(--gold); font-size: 1.1rem; text-shadow: 0 0 12px var(--gold); animation: twinkle 3s ease-in-out infinite; }
+.candle { position: absolute; bottom: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,184,92,.42), transparent 68%); animation: candle 3.2s ease-in-out infinite; pointer-events: none; }
+
+
+#journey { height: 100vh; height: 100svh; }
+#journeyCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#journey, #midnight { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+.journey-line { position: absolute; top: 14%; width: 100%; padding: 0 1.5rem; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 3.4vw, 2rem); color: var(--champagne); }
+#fireworks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.year-line { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 6vw, 4.2rem); }
+.gold { color: var(--gold); font-style: italic; }
+.clock { display: block; margin-top: 3rem; font-family: var(--serif); font-size: clamp(2.6rem, 9vw, 5rem); color: var(--champagne); font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.place { font-size: .68rem; letter-spacing: .4em; text-transform: uppercase; color: var(--winter); }
+.newyear { margin-top: 2.5rem; min-height: 8rem; opacity: 0; visibility: hidden; transition: opacity 4s, visibility 4s; }
+.newyear.in { opacity: 1; visibility: visible; }
+.newyear h2 { font-family: var(--editorial); font-weight: 400; font-size: clamp(1.8rem, 5.5vw, 3.4rem); color: var(--champagne); text-shadow: 0 0 28px rgba(201,169,110,.7); }
+.newyear p { font-family: var(--serif); font-style: italic; font-size: 1.35rem; margin-top: .6rem; }
+.stamp { margin-top: 2rem; font-size: .65rem; letter-spacing: .4em; opacity: .25; }
+.bokeh { position: absolute; inset: 0; animation: breathe 7s ease-in-out infinite;
+  background:
+    radial-gradient(circle at 12% 74%, rgba(201,169,110,.25) 0 22px, transparent 38px),
+    radial-gradient(circle at 84% 68%, rgba(200,143,153,.2) 0 34px, transparent 52px),
+    radial-gradient(circle at 72% 88%, rgba(241,223,189,.18) 0 16px, transparent 30px),
+    radial-gradient(circle at 26% 90%, rgba(201,169,110,.16) 0 40px, transparent 60px);
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 18px; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+@keyframes grain { 0% { translate: 0 0; } 25% { translate: -30px 20px; } 50% { translate: 25px -15px; } 75% { translate: -15px -30px; } 100% { translate: 20px 25px; } }
+@keyframes drift { to { translate: -12vw 10vh; scale: 1.15; } }
+@keyframes breathe { 50% { opacity: .6; } }
+@keyframes cloud { to { translate: 18vw 0; } }
+@keyframes twinkle { 50% { opacity: .25; } }
+@keyframes candle { 0%, 100% { opacity: 1; } 35% { opacity: .7; } 60% { opacity: .92; } 80% { opacity: .76; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes sway { to { rotate: 2.5deg; } }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (max-width: 600px) {
+  .moon { right: 8%; top: 7%; }
+  .constellation { top: 17%; left: 6%; }
+  .paper { padding: 2.4rem 1.5rem; }
+  .vintage-art { aspect-ratio: 4 / 5; }
+  .terminal { width: 100vw; }
+  .print { letter-spacing: .22em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+}
+</style>
+</head>
+<body>
+  <audio id="song" preload="auto" loop playsinline><source src="song.mp3" type="audio/mpeg"><source src="public/music/song.mp3" type="audio/mpeg"></audio>
+
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="snow"></canvas>
+    <div class="leak leak-a"></div>
+    <div class="leak leak-b"></div>
+    <div class="frost"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main>
+    <section id="night" class="scene relative flex items-center justify-center overflow-hidden" aria-label="A winter night">
+      <canvas class="stars" data-stars="170"></canvas>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="cloud cloud-1" aria-hidden="true"></div>
+      <div class="cloud cloud-2" aria-hidden="true"></div>
+      <svg class="constellation" viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M60 32 L42 18 L18 28 L22 52 L60 86 L98 52 L102 28 L78 18 Z"/>
+        <g><circle cx="60" cy="32" r="1.6"/><circle cx="42" cy="18" r="1.1"/><circle cx="18" cy="28" r="1.5"/><circle cx="22" cy="52" r="1"/><circle cx="60" cy="86" r="1.9"/><circle cx="98" cy="52" r="1.1"/><circle cx="102" cy="28" r="1.4"/><circle cx="78" cy="18" r="1"/></g>
+      </svg>
+      <svg class="town town-far" data-town="7" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <div class="fog" aria-hidden="true"></div>
+      <div class="relative z-10 text-center px-6 opening">
+        <h1 class="date rise" style="--d:1s">2026 оны 12 сарын 31</h1>
+        <p class="sub rise" style="--d:3s">Энэ шөнө чамд мартагдашгүй бэлэг үлдээхийг хүслээ.</p>
+        <p id="whisper" class="whisper" aria-label="Жил дуусахаас өмнө чамд анхны бэлгээ өгж байна."></p>
+      </div>
+    </section>
+
+    <section id="sky" class="scene flex flex-col items-center justify-center" aria-label="Santa crossing the sky in text art">
+      <p class="kicker reveal">Дээвэр дээр чинь</p>
+      <div class="terminal reveal"><canvas id="asciiSky" role="img" aria-label="ASCII art of Santa and reindeer flying past a crescent moon"></canvas></div>
+    </section>
+
+    <section id="story" class="scene" aria-label="An animated rescue story">
+      <p class="kicker reveal">Бяцхан түүх</p>
+      <div class="theatre reveal"><canvas id="storyCanvas" role="img" aria-label="Stick figures rescue her from demons with help from Santa and elves"></canvas></div>
+      <p id="caption" class="caption" aria-live="polite"></p>
+    </section>
+
+    <section id="card" class="scene flex items-center justify-center px-4" aria-label="A vintage Christmas postcard">
+      <article class="vintage reveal">
+        <div class="vintage-art">
+          <canvas class="stars" data-stars="60"></canvas>
+          <svg class="town" data-town="23" data-tree="1" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+          <span class="pine pine-l" aria-hidden="true"></span>
+          <span class="pine pine-r" aria-hidden="true"></span>
+          <p class="print print-top">ӨВЛИЙН ҮДЭШ</p>
+          <svg class="hidden-heart" viewBox="0 0 20 18" aria-hidden="true"><path d="M10 17C4 12 1 9 1 5.5A4.5 4.5 0 0 1 10 4a4.5 4.5 0 0 1 9 1.5C19 9 16 12 10 17Z"/></svg>
+        </div>
+        <div class="vintage-foot">
+          <svg class="envelope" viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="2"/><path d="M2 3 32 26 62 3M2 42 24 20M62 42 40 20"/><circle cx="32" cy="26" r="5"/></svg>
+          <p class="print">ОНЦГОЙ НЭГЭНД</p>
+          <p class="hand for-you">чамд</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="letter" class="scene flex items-center justify-center px-4" aria-label="A letter">
+      <article class="paper reveal">
+        <span class="gold-star" aria-hidden="true">✦</span>
+        <div id="letterText"></div>
+        <span class="candle" aria-hidden="true"></span>
+      </article>
+    </section>
+
+    <section id="journey" class="scene relative overflow-hidden" aria-label="Santa's journey over snowy mountains">
+      <canvas id="journeyCanvas"></canvas>
+      <p class="journey-line reveal"></p>
+    </section>
+
+    <section id="midnight" class="scene relative flex items-center justify-center overflow-hidden" aria-label="Midnight">
+      <canvas class="stars" data-stars="130"></canvas>
+      <canvas id="fireworks"></canvas>
+      <div class="bokeh" aria-hidden="true"></div>
+      <div class="relative z-10 text-center px-6">
+        <p class="year-line reveal" style="--d:.3s">Нэг жил дуусна.</p>
+        <p class="year-line gold reveal" style="--d:2.4s">Нөгөө нь эхэлнэ.</p>
+        <time id="clock" class="clock reveal" style="--d:3.6s">--:--:--</time>
+        <p class="place reveal" style="--d:3.6s">Улаанбаатар, Монгол</p>
+        <div id="newyear" class="newyear" aria-live="polite">
+          <h2>2027 оны шинэ жилийн мэнд.</h2>
+          <p>Энэ жил чамд аз жаргал, амар тайван байдал, хайр, баяр баяслаар дүүрэн байх болтугай.</p>
+        </div>
+        <p class="stamp">31 · 12 · 26</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+(() => {
+  "use strict";
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = () => innerWidth < 700;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // Deterministic randomness keeps scenery identical between redraws.
+  const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  function fit(canvas, w = canvas.clientWidth, h = canvas.clientHeight) {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // Run a frame loop only while its element is on screen.
+  function animateWhenVisible(el, frame) {
+    let id = 0, last = 0;
+    const loop = (t) => {
+      const dt = Math.min(0.05, (t - (last || t)) / 1000);
+      last = t;
+      frame(t / 1000, dt);
+      id = requestAnimationFrame(loop);
+    };
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(id);
+      last = 0;
+      if (entry.isIntersecting) id = requestAnimationFrame(loop);
+    }).observe(el);
+  }
+
+  /* ---------- Music: autoplay if allowed, otherwise on first touch ---------- */
+  const song = $("#song");
+  const VOLUME = 0.45;
+  let audioStarted = false, audioPending = false, audioCtx = null, gain = null;
+
+  function setupGain() {
+    // iOS ignores element.volume, so route through Web Audio there (hosted pages only).
+    song.volume = 0.2;
+    if (Math.abs(song.volume - 0.2) < 0.01 || !location.protocol.startsWith("http")) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+    gain = audioCtx.createGain();
+    gain.gain.value = 0;
+    audioCtx.createMediaElementSource(song).connect(gain).connect(audioCtx.destination);
+  }
+
+  function fadeIn() {
+    if (gain) {
+      gain.gain.setValueAtTime(0, audioCtx.currentTime);
+      gain.gain.linearRampToValueAtTime(VOLUME, audioCtx.currentTime + 6);
+      return;
+    }
+    const start = performance.now();
+    const step = (now) => {
+      song.volume = clamp((now - start) / 6000, 0, 1) * VOLUME;
+      if (now - start < 6000) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const unlockEvents = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+  function tryPlay(fromGesture) {
+    if (audioStarted || audioPending) return;
+    audioPending = true;
+    if (fromGesture && !audioCtx) setupGain();
+    if (audioCtx) audioCtx.resume();
+    if (!gain) song.volume = 0;
+    song.play().then(() => {
+      audioStarted = true;
+      fadeIn();
+      unlockEvents.forEach((e) => removeEventListener(e, onGesture));
+    }).catch(() => { /* blocked or missing: wait for the next touch */ })
+      .finally(() => { audioPending = false; });
+  }
+  const onGesture = () => tryPlay(true);
+  unlockEvents.forEach((e) => addEventListener(e, onGesture, { passive: true }));
+  tryPlay(false);
+
+  /* ---------- Falling snow and golden motes ---------- */
+  function initSnow() {
+    const canvas = $("#snow");
+    let view, flakes = [], motes = [];
+    const resize = () => {
+      view = fit(canvas);
+      const count = reduced ? 30 : small() ? 70 : 150;
+      flakes = Array.from({ length: count }, () => ({
+        x: rand(0, view.w), y: rand(0, view.h), r: rand(0.5, 2.4), v: rand(14, 46), p: rand(0, 6.3)
+      }));
+      motes = Array.from({ length: small() ? 12 : 26 }, () => ({
+        x: rand(0, view.w), y: rand(0, view.h), r: rand(0.6, 1.6), v: rand(4, 14), p: rand(0, 6.3)
+      }));
+    };
+    resize();
+    addEventListener("resize", resize);
+    animateWhenVisible(document.body, (t, dt) => {
+      const { ctx, w, h } = view;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#FFF8ED";
+      for (const f of flakes) {
+        f.y += f.v * dt;
+        f.x += Math.sin(t * 0.7 + f.p) * 9 * dt;
+        if (f.y > h + 4) { f.y = -4; f.x = rand(0, w); }
+        ctx.globalAlpha = 0.18 + f.r / 5;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = "#C9A96E";
+      for (const m of motes) {
+        m.y -= m.v * dt;
+        m.x += Math.cos(t * 0.5 + m.p) * 7 * dt;
+        if (m.y < -4) { m.y = h + 4; m.x = rand(0, w); }
+        ctx.globalAlpha = 0.25 + 0.4 * Math.abs(Math.sin(t + m.p));
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  /* ---------- Twinkling stars ---------- */
+  function initStars() {
+    $$("canvas.stars").forEach((canvas) => {
+      let view, stars = [];
+      const resize = () => {
+        view = fit(canvas);
+        const r = seeded(canvas.dataset.stars * 31);
+        stars = Array.from({ length: +canvas.dataset.stars }, () => ({
+          x: r() * view.w, y: r() * view.h * 0.75, r: r() * 1.1 + 0.2, p: r() * 6.3
+        }));
+      };
+      resize();
+      addEventListener("resize", resize);
+      animateWhenVisible(canvas, (t) => {
+        const { ctx, w, h } = view;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#FFF8ED";
+        for (const s of stars) {
+          ctx.globalAlpha = 0.35 + 0.55 * Math.abs(Math.sin(t * 0.6 + s.p));
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+        }
+      });
+    });
+  }
+
+  /* ---------- Snowy European rooftops (SVG) ---------- */
+  function buildTown(svg) {
+    const r = seeded(+svg.dataset.town * 977);
+    let html = "";
+    for (let x = -20; x < 1220;) {
+      const w = 62 + r() * 58, h = 55 + r() * 85, top = 260 - h, peak = top - 28 - r() * 30;
+      const mid = x + w / 2;
+      html += `<rect x="${x + w * 0.68}" y="${peak + 8}" width="10" height="30" fill="#141a2e"/>`;
+      html += `<path d="M${x} 260V${top}L${mid} ${peak}L${x + w} ${top}V260Z" fill="#111729"/>`;
+      html += `<path d="M${x - 6} ${top + 3}L${mid} ${peak - 4}L${x + w + 6} ${top + 3}L${mid} ${peak + 8}Z" fill="#dfe6f2" opacity=".86"/>`;
+      for (let wx = x + 12; wx < x + w - 16; wx += 22) {
+        for (let wy = top + 16; wy < 236; wy += 28) {
+          if (r() < 0.52) continue;
+          html += `<g class="window" style="animation-delay:-${(r() * 4).toFixed(1)}s"><rect x="${wx}" y="${wy}" width="9" height="13" rx="4" fill="#f4bd6a"/><path d="M${wx + 4.5} ${wy}v13M${wx} ${wy + 7}h9" stroke="#111729"/></g>`;
+        }
+      }
+      x += w + 4;
+    }
+    if (svg.dataset.tree) {
+      for (let i = 0; i < 4; i++) {
+        const y = 96 + i * 34, half = 22 + i * 12;
+        html += `<path d="M600 ${y - 42}L${600 + half} ${y + 14}H${600 - half}Z" fill="#1f3f33"/>`;
+        for (let j = 0; j < 5 + i * 2; j++) {
+          html += `<circle class="window" cx="${600 + (r() - 0.5) * half * 1.4}" cy="${y - 6 + r() * 16}" r="2.4" fill="#f1dfbd" style="animation-delay:-${(r() * 4).toFixed(1)}s"/>`;
+        }
+      }
+      html += `<path d="M600 45l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#C9A96E"/>`;
+    }
+    html += `<path d="M0 260V244Q200 228 420 246T820 240T1200 244V260Z" fill="#cfd8e8"/>`;
+    svg.innerHTML = html;
+  }
+
+  /* ---------- Letter by letter opening line ---------- */
+  async function typeWhisper() {
+    const el = $("#whisper");
+    const text = el.getAttribute("aria-label");
+    // Words stay unbroken; every character is its own fading span.
+    el.innerHTML = text.split(" ").map((word) =>
+      `<span class="inline-block" style="opacity:1">${[...word].map((c) => `<span>${c}</span>`).join("")}</span>`
+    ).join(" ");
+    await wait(reduced ? 0 : 6000);
+    for (const span of el.querySelectorAll("span span")) {
+      span.classList.add("on");
+      await wait(reduced ? 0 : 75);
+    }
+  }
+
+  /* ---------- ASCII Christmas sky ---------- */
+  const REINDEER = [
+    String.raw`      \/    \/    `,
+    String.raw`    \_\/    \/_/  `,
+    String.raw`        \__/      `,
+    String.raw`         \\__     `,
+    String.raw`         ( o \_   `,
+    String.raw`         /  ___@  `,
+    String.raw`  .__---'  /      `,
+    String.raw` ~(#%%%%%%%|      `,
+    String.raw`   \%%___%%/      `
+  ];
+  const LEGS = [
+    [String.raw`   //     \\      `, String.raw`  //       \\     `, String.raw` ^^         ^^    `],
+    [String.raw`    \\   //       `, String.raw`     \\ //        `, String.raw`     ^^ ^^        `]
+  ];
+  const SLEIGH = [
+    String.raw`                 __*           `,
+    String.raw`             _.-'##|           `,
+    String.raw`            /_#####\           `,
+    String.raw`            ( o  o )           `,
+    String.raw`   _@@@_    {%%%%%}            `,
+    String.raw` .@@@#@@@.__/{%%%}\__          `,
+    String.raw`{@@@@#@@@@}##{%}####\_     __  `,
+    String.raw` \@@@#@@@/====[#]=====\___/ /  `,
+    String.raw`  \=========================/  `,
+    String.raw`   \#######################/   `,
+    String.raw`    '---||-----------||---'    `,
+    String.raw`  \_____||___________||_____/  `
+  ];
+
+  function santaTeam(step) {
+    const rows = Array.from({ length: 12 }, (_, i) => SLEIGH[i]);
+    for (let n = 0; n < 3; n++) {
+      const deer = [...REINDEER, ...LEGS[(step + n) % 2]];
+      for (let i = 0; i < 12; i++) {
+        const rein = i === 7 ? "-~-~" : "    ";
+        rows[i] += rein + deer[i].padEnd(18).slice(0, 18);
+      }
+    }
+    return rows;
+  }
+
+  // Draw the team once per gait frame, with glow, then reuse the bitmap.
+  function makeSprite(rows, cw, lh) {
+    const canvas = document.createElement("canvas");
+    const w = Math.max(...rows.map((r) => r.length)) * cw + 24, h = rows.length * lh + 24;
+    const { ctx } = fit(canvas, w, h);
+    ctx.font = `bold ${cw / 0.6}px "Courier New", monospace`;
+    ctx.textBaseline = "top";
+    ctx.shadowColor = "rgba(201,169,110,.85)";
+    ctx.shadowBlur = 7;
+    rows.forEach((row, y) => [...row].forEach((ch, x) => {
+      ctx.fillStyle = "#@%".includes(ch) ? "#fff3d6" : "\\/_|()={}[]".includes(ch) ? "#e0c387" : "#a98d5c";
+      if (ch !== " ") ctx.fillText(ch, 12 + x * cw, 12 + y * lh);
+    }));
+    return { canvas, w, h };
+  }
+
+  function initAsciiSky() {
+    const canvas = $("#asciiSky");
+    let view, cols, rows, cw, lh, back = [], flakes = [], sprites;
+    const resize = () => {
+      const width = canvas.parentElement.clientWidth;
+      cols = width < 700 ? 98 : 150;
+      cw = width / cols;
+      lh = cw * 1.75;
+      rows = Math.floor(clamp(width * 0.56, 300, innerHeight * 0.72) / lh);
+      canvas.style.height = `${rows * lh}px`;
+      view = fit(canvas, width, rows * lh);
+      sprites = [makeSprite(santaTeam(0), cw, lh), makeSprite(santaTeam(1), cw, lh)];
+      back = buildScenery(cols, rows);
+      flakes = Array.from({ length: Math.floor(cols * 0.6) }, () => ({
+        x: rand(0, cols), y: rand(0, rows), v: rand(1, 4), c: ".,'*+"[Math.floor(rand(0, 5))]
+      }));
+    };
+
+    function buildScenery(cols, rows) {
+      const r = seeded(424242), out = [];
+      const put = (x, y, ch, a, col = "#A8B9CE") => out.push({ x, y, ch, a, col, p: r() * 6.3 });
+      const block = (lines, x, y, a, col) => lines.forEach((l, j) =>
+        [...l].forEach((ch, i) => ch !== " " && put(x + i, y + j, ch, a, col)));
+      for (let i = 0; i < cols * rows * 0.035; i++) {
+        put(Math.floor(r() * cols), Math.floor(r() * rows * 0.7), ".,'`:+*"[Math.floor(r() * 7)], 0.25 + r() * 0.55);
+      }
+      block([
+        "     _..._    ", "   .:::'      ", "  :::::       ", "  :::::       ",
+        "  '::::.      ", "    '':::..'  "
+      ], cols - 20, 1, 0.95, "#F1DFBD");
+      const cloud = ["       .-~~~-.      ", "  .- ~ (     ) ~ -.  ", " (_ _ _ _ _ _ _ _ _) "];
+      block(cloud, Math.floor(cols * 0.08), 2, 0.4);
+      block(cloud, Math.floor(cols * 0.6), 6, 0.28);
+      for (let x = 0; x < cols; x++) {
+        const far = Math.round(rows - 9 + Math.sin(x * 0.085) * 2.4 + Math.sin(x * 0.23));
+        const near = Math.round(rows - 4 + Math.sin(x * 0.06 + 2) * 1.5);
+        put(x, far, Math.sin(x * 0.085) > 0 ? "\\" : "/", 0.5);
+        for (let y = far + 1; y < near; y++) if (r() < 0.18) put(x, y, ":;-="[Math.floor(r() * 4)], 0.22);
+        put(x, near, "~", 0.95, "#FFF8ED");
+        for (let y = near + 1; y < rows; y++) if (r() < 0.45) put(x, y, ".,_-"[Math.floor(r() * 4)], 0.4, "#FFF8ED");
+      }
+      const pine = ["    *    ", "   /^\\   ", "  /+ +\\  ", " /_ ^ _\\ ", "  /* +\\  ", " /_____\\ ", "   [_]   "];
+      [0.05, 0.14, 0.82, 0.91].forEach((f, i) => block(pine, Math.floor(cols * f), rows - 9 + (i % 2), 0.75, "#8fb3a0"));
+      block(["   ~(   ", "  _||__ ", " /_____\\", " |[#]#| "], Math.floor(cols * 0.47), rows - 6, 0.85, "#e0c387");
+      return out;
+    }
+
+    resize();
+    addEventListener("resize", resize);
+    let clock = 0;
+    animateWhenVisible(canvas, (t, dt) => {
+      const { ctx, w, h } = view;
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = `${cw / 0.6}px "Courier New", monospace`;
+      ctx.textBaseline = "top";
+      for (const g of back) {
+        ctx.globalAlpha = g.a * (g.y < rows * 0.55 ? 0.75 + 0.25 * Math.sin(t * 1.4 + g.p) : 1);
+        ctx.fillStyle = g.col;
+        ctx.fillText(g.ch, g.x * cw, g.y * lh);
+      }
+      ctx.fillStyle = "#FFF8ED";
+      ctx.globalAlpha = 0.55;
+      for (const f of flakes) {
+        f.y = (f.y + f.v * dt) % rows;
+        ctx.fillText(f.c, Math.floor((f.x + Math.sin(t + f.v) + cols) % cols) * cw, Math.floor(f.y) * lh);
+      }
+      ctx.globalAlpha = 1;
+      clock += reduced ? 0 : dt;
+      const s = sprites[Math.floor(t * 3.5) % 2];
+      // Start partly in frame so the visitor sees Santa right away.
+      const span = w + s.w;
+      const x = reduced ? (w - s.w) / 2 : ((clock / 22 + 0.3) % 1) * span - s.w;
+      ctx.drawImage(s.canvas, x, lh * 4 + Math.sin(t * 1.3) * lh, s.w, s.h);
+    });
+  }
+
+  /* ---------- The rescue: a two-minute stick-figure story ---------- */
+  const STORY_END = 122;
+  const CAPTIONS = [
+    [0, "Зул сарын үдэш. Тэр зүгээр л од харахаар гарсан юм."],
+    [11, "Гэтэл тэнгэрт портал үүсэж..."],
+    [20, "Чөтгөрүүд. Дэндүү олон чөтгөр."],
+    [29, "Чөтгөрийн хаан түүний гэрлийг өөртөө авахыг хүсэв."],
+    [38, "«Хөөе! Түүнийг тавь!»"],
+    [46, "Аз болж, надад танил хүн бий. Тэр элфүүдээ дагуулаад ирлээ."],
+    [56, "Тэгээд бид харанхуй руу алхлаа."],
+    [65, "Элфүүд: цасан бөмбөгөөр зэвсэглэсэн."],
+    [74, "Санта: бэлгийн уутаа эргэлдүүлж байна."],
+    [82, "Би: нэг чихрэн таягтай, ямар ч бэлтгэлгүй."],
+    [90, "Харин хаан нь… арай хэцүү байлаа."],
+    [99, "Түүнийг аврах гээд байх шаардлагагүй байсан бололтой."],
+    [105, "Ганцхан төгс цасан бөмбөг. Түүнийх."],
+    [113, "Аварч чадлаа. Шинэ жилийн мэнд. ✦"]
+  ];
+  const HEADS = { me: new Image(), her: new Image() };
+  HEADS.me.src = "data:image/webp;base64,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";
+  HEADS.her.src = "data:image/webp;base64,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";
+
+  let storyDone = false;
+
+  function initStory() {
+    const canvas = $("#storyCanvas"), caption = $("#caption");
+    let view, W, H, G, time = window.STORY_AT || 0, shown = -1;
+    const resize = () => {
+      view = fit(canvas);
+      H = small() ? 620 : 540;
+      W = view.w / view.h * H;
+      G = H - 70;
+    };
+    resize();
+    addEventListener("resize", resize);
+    const stars = Array.from({ length: 80 }, () => [Math.random(), Math.random() * 0.7, rand(0.5, 1.8)]);
+
+    // Value at time t along a list of [time, value] keyframes, eased.
+    function key(t, frames) {
+      if (t <= frames[0][0]) return frames[0][1];
+      for (let i = 1; i < frames.length; i++) {
+        const [t1, v1] = frames[i], [t0, v0] = frames[i - 1];
+        if (t <= t1) {
+          const p = (t - t0) / (t1 - t0);
+          return v0 + (v1 - v0) * p * p * (3 - 2 * p);
+        }
+      }
+      return frames[frames.length - 1][1];
+    }
+
+    let ctx;
+    const line = (pts, color, width = 4) => {
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = ctx.lineJoin = "round";
+      ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+    };
+    const dot = (x, y, r, color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, 7); ctx.fill(); };
+    const shape = (pts, color) => {
+      ctx.fillStyle = color; ctx.beginPath();
+      pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.fill();
+    };
+    const heart = (x, y, s, color) => {
+      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x, y + s);
+      ctx.bezierCurveTo(x - s * 1.8, y - s * 0.2, x - s * 0.6, y - s * 1.4, x, y - s * 0.4);
+      ctx.bezierCurveTo(x + s * 0.6, y - s * 1.4, x + s * 1.8, y - s * 0.2, x, y + s);
+      ctx.fill();
+    };
+    const say = (x, y, text) => {
+      ctx.font = "600 24px Caveat, cursive"; ctx.textAlign = "center";
+      const w = ctx.measureText(text).width + 22;
+      x = clamp(x, w / 2 + 6, W - w / 2 - 6);
+      ctx.fillStyle = "#FFF8ED"; ctx.fillRect(x - w / 2, y - 23, w, 32);
+      shape([[x - 6, y + 8], [x + 6, y + 8], [x, y + 18]], "#FFF8ED");
+      ctx.fillStyle = "#461B27"; ctx.fillText(text, x, y);
+    };
+
+    // One stick figure. x,y are the feet; arms are angles measured from straight down.
+    function figure(x, y, o = {}) {
+      const { kind = "me", dir = 1, size = 1, walk = 0, arms = [0.5, 0.5], tilt = 0, mood = "smile" } = o;
+      const color = { her: "#FFF8ED", me: "#A8B9CE", santa: "#e8737f", elf: "#8fd0a4", demon: "#b06ad6", king: "#d2506f" }[kind];
+      ctx.save();
+      ctx.translate(x, y); ctx.scale(dir * size, size); ctx.rotate(tilt);
+      const step = walk ? Math.sin(walk) * 14 : 9; // standing figures keep two visible legs
+      line([[step, 0], [0, -38], [-step, 0]], color);
+      line([[0, -38], [0, -72]], color);
+      const hands = arms.map((a, i) => {
+        const side = i ? 1 : -1;
+        const hx = side * Math.sin(a) * 32, hy = -68 + Math.cos(a) * 32;
+        line([[0, -68], [hx, hy]], color);
+        return [hx, hy];
+      });
+      if (kind === "her") {
+        shape([[-19, -68], [19, -68], [14, -38], [-14, -38]], "#f7f0ea"); // knit sweater
+        for (let i = -9; i <= 9; i += 6) line([[i, -65], [i * 0.8, -41]], "#dcc7c4", 1);
+        hands.forEach(([hx, hy]) => [-4, 0, 4].forEach((n) => line([[hx, hy], [hx + n, hy + 9]], "#fff", 2)));
+      }
+      if (kind === "santa") {
+        shape([[-20, -70], [20, -70], [24, -34], [-24, -34]], "#a8283c");
+        line([[-23, -46], [23, -46]], "#1a1015", 6);
+      }
+      if (kind === "elf") shape([[-12, -70], [12, -70], [15, -40], [-15, -40]], "#2f7a50");
+      if (kind === "me") line([[-12, -72], [12, -72], [-16, -52]], "#C9A96E", 7); // scarf
+      const face = HEADS[kind];
+      if (face) {
+        const angry = kind === "me" && mood === "angry";
+        const h = kind === "her" ? 118 : 108, w = h * (face.width / face.height || 0.69);
+        ctx.save();
+        ctx.scale(dir, 1); // never mirror a real face
+        if (angry) ctx.translate(Math.sin(time * 45) * 1.6, 0);
+        ctx.drawImage(face, -w / 2, -68 - h, w, h);
+        if (angry) {
+          const at = (fx, fy) => [-w / 2 + fx * w, -68 - h + fy * h];
+          ctx.globalAlpha = 0.22; dot(...at(0.6, 0.62), w * 0.36, "#e0252f"); ctx.globalAlpha = 1;
+          line([at(0.25, 0.47), at(0.54, 0.55)], "#1a0d0d", 3.6);
+          line([at(0.66, 0.52), at(0.94, 0.42)], "#1a0d0d", 3.6);
+          const [vx, vy] = at(1.05, 0.1), r = 7 + Math.sin(time * 12) * 1.5;
+          [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => line([[vx + a * r, vy + b * 2], [vx + a * 2, vy + b * 2], [vx + a * 2, vy + b * r]], "#ff4a55", 2.6));
+          for (let i = 0; i < 3; i++) {
+            const age = (time * 1.8 + i / 3) % 1;
+            ctx.globalAlpha = 1 - age; dot(-w / 2 - 4 - age * 14, -68 - h * 0.8 - age * 22, 3 + age * 5, "#FFF8ED");
+          }
+          ctx.globalAlpha = 1;
+        }
+        ctx.restore();
+        if (kind === "her") line([[-7, -68], [0, -63], [7, -68]], "#C9A96E", 1.5);
+        ctx.restore();
+        return hands.map(([hx, hy]) => [x + dir * size * hx, y + size * hy]);
+      }
+      const skin = kind === "demon" ? "#6d3590" : kind === "king" ? "#7c1f3b" : "#f3c8a8";
+      dot(0, -90, 17, skin);
+      if (kind === "demon" || kind === "king") {
+        shape([[-15, -98], [-17, -120], [-5, -106]], color);
+        shape([[15, -98], [17, -120], [5, -106]], color);
+        dot(-6, -91, 3, "#ffe36a"); dot(8, -91, 3, "#ffe36a");
+        line([[-7, -81], [0, -84], [8, -81]], "#ffe36a", 2);
+        line([[0, -38], [-22, -28], [-28, -44]], color, 3);
+        if (kind === "king") shape([[-14, -106], [-14, -126], [-6, -116], [0, -130], [6, -116], [14, -126], [14, -106]], "#C9A96E");
+      } else {
+        dot(-6, -92, 2.2, "#241416"); dot(7, -92, 2.2, "#241416");
+        ctx.strokeStyle = "#8e2a3c"; ctx.lineWidth = 2; ctx.beginPath();
+        if (mood === "scared") ctx.arc(1, -80, 3.5, 0, 7);
+        else if (mood === "angry") { ctx.moveTo(-4, -80); ctx.lineTo(7, -81); }
+        else ctx.arc(1, -84, 5, 0.3, 2.8);
+        ctx.stroke();
+      }
+      if (kind === "santa") {
+        shape([[-17, -84], [17, -84], [10, -66], [0, -62], [-10, -66]], "#fff");
+        shape([[-17, -102], [17, -102], [-18, -125]], "#c4324a");
+        line([[-17, -102], [17, -102]], "#fff", 6); dot(-18, -125, 5, "#fff");
+      }
+      if (kind === "elf") {
+        shape([[-16, -101], [16, -101], [6, -128]], "#3f9a66"); dot(6, -128, 4, "#C9A96E");
+        shape([[-16, -92], [-27, -100], [-15, -84]], skin);
+      }
+      ctx.restore();
+      return hands.map(([hx, hy]) => [x + dir * size * hx, y + size * hy]);
+    }
+
+    const candyCane = (x, y, angle) => {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 6; ctx.beginPath();
+      ctx.moveTo(0, 6); ctx.lineTo(0, -38); ctx.arc(9, -38, 9, Math.PI, 0); ctx.stroke();
+      ctx.setLineDash([5, 7]); ctx.strokeStyle = "#c4324a"; ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+    };
+    const poof = (x, y, age) => {
+      if (age < 0 || age > 1) return;
+      ctx.globalAlpha = 1 - age;
+      for (let i = 0; i < 9; i++) dot(x + Math.cos(i * 0.7) * age * 55, y + Math.sin(i * 0.7) * age * 55, 9 * (1 - age) + 2, i % 2 ? "#FFF8ED" : "#C9A96E");
+      ctx.globalAlpha = 1;
+    };
+    const cage = (x, y, open) => {
+      for (let i = -2; i <= 2; i++) {
+        const shift = open * (i < 0 ? -90 : 90);
+        line([[x + i * 17 + shift, y - 150 + open * 80], [x + i * 17 + shift * 1.3, y + 6]], "#8a7aa8", 3);
+      }
+      if (!open) { line([[x - 40, y - 150], [x + 40, y - 150]], "#8a7aa8", 6); line([[x - 40, y + 6], [x + 40, y + 6]], "#8a7aa8", 6); }
+    };
+
+    function scenery(t) {
+      const dark = key(t, [[10, 0], [16, 1], [105, 1], [114, 0]]);
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, "#090D19"); sky.addColorStop(1, dark > 0.5 ? "#3a123b" : "#27365c");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      stars.forEach(([x, y, r], i) => { ctx.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(t + i)); dot(x * W, y * H, r, "#FFF8ED"); });
+      ctx.globalAlpha = 1;
+      dot(W * 0.14, 76, 30, "#F1DFBD"); dot(W * 0.14 + 13, 68, 27, "#0e1426");
+      if (t > 56 && t < 112) { // the demon castle
+        const c = W * 0.8;
+        for (const [dx, h] of [[-75, 190], [0, 260], [75, 170]]) {
+          shape([[c + dx - 30, G], [c + dx - 30, G - h], [c + dx, G - h - 55], [c + dx + 30, G - h], [c + dx + 30, G]], "#1b0c24");
+          dot(c + dx, G - h + 25, 7, "#ff7a9a");
+        }
+      }
+      shape([[0, H], [0, G + 4], [W * 0.3, G - 6], [W * 0.65, G + 8], [W, G - 2], [W, H]], "#dbe3f0");
+      for (let i = 0; i < 70; i++) dot((i * 97 + Math.sin(t + i) * 20 + W) % W, (i * 53 + t * (20 + i % 5 * 7)) % H, 1 + i % 3 * 0.6, "rgba(255,248,237,.7)");
+    }
+
+    function scene(t) {
+      scenery(t);
+      const wave = Math.sin(t * 7), run = t * 9;
+      if (t < 38) { // peace, then the kidnapping
+        const caught = t >= 30;
+        const hx = caught ? key(t, [[31, W * 0.4], [38, W * 1.2]]) : key(t, [[0, -30], [9, W * 0.4]]);
+        const hy = caught ? key(t, [[31, G], [38, G - 260]]) : G;
+        if (t > 11) { ctx.globalAlpha = 0.6; for (let i = 5; i; i--) dot(W * 0.75, 110, i * 11 + wave * 3, i % 2 ? "#6d2a86" : "#2a0d3a"); ctx.globalAlpha = 1; }
+        if (t > 14) for (let i = 0; i < 6; i++) {
+          const p = key(t, [[14 + i, 0], [21 + i, 1]]);
+          const tx = W * 0.4 + Math.cos(t * 1.6 + i) * Math.min(W * 0.36, 230);
+          figure(W * 0.75 + (tx - W * 0.75) * p, 160 + (G - 190 + Math.sin(t * 3 + i * 2) * 55) * p - 0, { kind: "demon", size: 0.4 + p * 0.45, arms: [2 + wave * 0.5, 2 - wave * 0.5], dir: i % 2 ? 1 : -1 });
+        }
+        figure(hx, hy, { kind: "her", walk: t < 9 ? run : 0, arms: caught ? [2.6 + wave * 0.3, 2.6 - wave * 0.3] : t > 4 && t < 11 ? [0.4, 2.5] : [0.5, 0.5], mood: t > 14 ? "scared" : "smile" });
+        if (t > 4 && t < 10) say(hx + 40, G - 198, "Ямар гоё юм бэ.");
+        if (t > 22) {
+          const kx = caught ? hx : key(t, [[22, W * 0.75], [30, W * 0.4]]);
+          const ky = caught ? hy : key(t, [[22, 120], [30, G]]);
+          if (caught) cage(hx, hy, 0);
+          figure(kx + 75, ky, { kind: "king", size: 1.35, dir: -1, arms: [1.6, 1.6] });
+          if (t < 29) say(kx + 60, ky - 200, "Чамайг хулгайллаа.");
+        }
+      } else if (t < 56) { // me, then Santa and the elves arrive
+        const mx = key(t, [[38, -30], [42, W * 0.3]]);
+        figure(mx, G, { walk: t < 42 ? run : 0, arms: t < 46 ? [0.5, 2.5 + wave * 0.3] : [0.5, 0.5], mood: t < 46 ? "angry" : "smile" });
+        if (t > 42 && t < 46) say(mx, G - 190, "ХӨӨЕ!!");
+        const sx = key(t, [[46, W * 1.3], [51, W * 0.65]]), sy = key(t, [[46, 130], [51, G]]);
+        shape([[sx - 55, sy - 26], [sx + 45, sy - 26], [sx + 30, sy - 2], [sx - 40, sy - 2]], "#7c1f2e");
+        line([[sx - 55, sy + 6], [sx + 35, sy + 6], [sx + 52, sy - 14]], "#C9A96E", 4);
+        figure(sx, sy - 14, { kind: "santa", dir: -1, arms: [0.6, t > 51 ? 2.4 : 0.8] });
+        if (t > 51) {
+          [0, 1, 2].forEach((i) => figure(key(t, [[51 + i, sx], [54 + i * 0.5, W * (0.06 + i * 0.07)]]), G + i * 4, { kind: "elf", size: 0.72, walk: t < 55 ? run + i : 0, arms: [0.5, 2.4] }));
+          say(sx, sy - 165, "Хо хо хо.");
+        }
+      } else if (t < 65) { // the march
+        const lead = key(t, [[56, W * 0.1], [65, W * 0.52]]);
+        figure(lead, G, { walk: run, arms: [0.6, 1.6], mood: "angry" });
+        figure(lead - 70, G, { kind: "santa", walk: run * 0.8, size: 1.1 });
+        [0, 1, 2].forEach((i) => figure(lead - 125 - i * 40, G + 3, { kind: "elf", size: 0.72, walk: run + i * 2 }));
+        figure(W * 0.8, G, { kind: "her", arms: [1.9, 1.9], mood: "scared" }); cage(W * 0.8, G, 0);
+      } else if (t < 90) { // the battle
+        figure(W * 0.86, G, { kind: "her", arms: [2.4 + wave * 0.3, 1.4], mood: "smile" }); cage(W * 0.86, G, 0);
+        for (let i = 0; i < 8; i++) {
+          const fall = 68 + i * 2.8, x = key(t, [[65 + i, W * 1.1], [fall, W * (0.52 + (i % 3) * 0.07)]]);
+          if (t < fall) figure(x, G + (i % 2) * 8, { kind: "demon", dir: -1, size: 0.85, walk: run + i, arms: [2, 1.2 + wave] });
+          poof(x, G - 55, t - fall);
+        }
+        [0, 1, 2].forEach((i) => {
+          const x = W * (0.07 + i * 0.075), throwing = (t * 1.3 + i * 0.33) % 1;
+          figure(x, G + 4, { kind: "elf", size: 0.75, arms: [0.5, 1 + throwing * 2.2] });
+          dot(x + 25 + throwing * W * 0.4, G - 65 - Math.sin(throwing * Math.PI) * 80, 8, "#fff");
+        });
+        const swing = t * 5, sx = W * 0.32 + Math.sin(t * 1.3) * W * 0.06;
+        figure(sx, G, { kind: "santa", size: 1.1, arms: [1, 2], walk: run * 0.5 });
+        const bx = sx + Math.cos(swing) * 75, by = G - 85 + Math.sin(swing) * 45;
+        line([[sx, G - 75], [bx, by]], "#C9A96E", 3); dot(bx, by, 22, "#8a5a32");
+        const mx = W * 0.46 + Math.sin(t * 2.4) * W * 0.05;
+        const hands = figure(mx, G, { walk: run, arms: [0.8, 1.6 + wave * 0.8], mood: "angry" });
+        candyCane(...hands[1], 0.9 + wave * 0.9);
+        if (t > 75 && t < 79) say(sx, G - 170, "Муу хүүхдийн жагсаалт нүүрс өг!");
+        if (t > 83 && t < 87) say(mx, G - 190, "Түүний төлөө!!");
+      } else if (t < 113) { // the king, and her moment
+        const free = t > 99, herX = free ? key(t, [[99, W * 0.86], [103, W * 0.73]]) : W * 0.86;
+        const kingX = key(t, [[90, W * 0.66], [94, W * 0.45], [98, W * 0.58]]);
+        const down = t > 94 && t < 101;
+        figure(down ? W * 0.56 : W * 0.34, down ? G - 8 : G, { tilt: down ? -1.35 : 0, arms: [1.4, 1.8], mood: down ? "scared" : "angry" });
+        figure(W * 0.2, G, { kind: "santa", size: 1.1, arms: [0.6, 2.2 + wave * 0.3] });
+        [0, 1, 2].forEach((i) => figure(W * (0.04 + i * 0.045), G + 6, { kind: "elf", size: 0.65, arms: [2.4 + wave * 0.4, 2.4 - wave * 0.4] }));
+        const hands = figure(herX, G, { kind: "her", dir: -1, walk: t > 99 && t < 103 ? run : 0, arms: [0.6, t > 103 && t < 105 ? 2.8 : 1.3], mood: free ? "angry" : "scared" });
+        if (!free) cage(W * 0.86, G, 0); else if (t < 100.5) cage(W * 0.86, G, (t - 99) / 1.5);
+        if (t < 106.5) figure(kingX, G, { kind: "king", size: 1.55, dir: t < 101 ? -1 : 1, arms: [1.8 + wave * 0.4, 1.8] });
+        if (t > 91 && t < 95) say(kingX, G - 225, "Амархан юм.");
+        if (t > 99 && t < 103) say(herX, G - 198, "Зэвүүн амьтан бэ.");
+        if (t > 104 && t < 106.5) {
+          const p = (t - 104) / 2.5;
+          dot(hands[1][0] + (kingX - hands[1][0]) * p, hands[1][1] - Math.sin(p * Math.PI) * 90 - p * 30, 10 + p * 20, "#fff");
+        }
+        poof(kingX, G - 90, (t - 106.5) / 1.6); poof(kingX - 30, G - 150, t - 107); poof(kingX + 35, G - 60, t - 107.4);
+        if (t > 108) say(W * 0.2, G - 175, "Гоё шидлээ!");
+      } else { // celebration
+        const hop = Math.abs(Math.sin(t * 4)) * 14, mid = W * 0.5;
+        for (let i = 0; i < 4; i++) {
+          const age = (t * 0.6 + i * 0.27) % 1;
+          poof(W * (0.15 + i * 0.23), 110 + (i % 2) * 60, age);
+        }
+        figure(mid - 52, G, { arms: [0.4, 1.7] });
+        figure(mid + 52, G, { kind: "her", dir: -1, arms: [0.4, 1.7] });
+        ctx.font = "34px serif"; ctx.textAlign = "center"; ctx.fillStyle = "#C9A96E"; ctx.fillText("✦", mid, G - 55);
+        figure(mid - Math.min(W * 0.34, 210), G - hop, { kind: "santa", size: 1.1, arms: [2.5, 2.5] });
+        [-1, 1, 2].forEach((i, n) => figure(mid + i * Math.min(W * 0.2, 130), G + 8 - (n % 2 ? hop : 14 - hop), { kind: "elf", size: 0.6, arms: [2.6, 2.6] }));
+        heart(mid, G - 198 - Math.sin(t * 2) * 8, 13, "#C88F99");
+        if (t > 116) say(mid, G - 232, "Эсэн мэнд байгаад чинь баяртай байна.");
+      }
+    }
+
+    animateWhenVisible(canvas, (_, dt) => {
+      time += dt;
+      if (time >= STORY_END) storyDone = true;
+      if (time > STORY_END + 8) { time = 0; shown = -1; }
+      ctx = view.ctx;
+      ctx.save();
+      ctx.scale(view.h / H, view.h / H);
+      scene(time);
+      ctx.restore();
+      let i = CAPTIONS.length - 1;
+      while (CAPTIONS[i][0] > time) i--;
+      if (i !== shown) { shown = i; caption.textContent = CAPTIONS[i][1]; }
+    });
+  }
+
+  /* ---------- The letter ---------- */
+  const LETTER = [
+    "Dear Хонгороо,",
+    "Чи бид 2 танилцаад 2 сар болж байгаа ч, би чамд захиа бичье гэж бодлоо.",
+    "Хэдий нээх онцгой юм болоогүй ч бага ч болов чиний анхаарлыг татаж чадсан байх гэж найдаж байна.",
+    "Анх чамайг хараад цонхны цаанаас чиний ая жиг авахад үнэхээр хэцүү байсан хэлэхээр өнөөх нь сонсогдохгүй үйлдлээр яаж үзүүлэхээ мэдэхгүй.",
+    "Гэхдээ л яаж юм чадсан.",
+    "Чамайг хүлээн гэж хэлэхдээ худлаа яриагүй шүү хха шаардлагатай гэвэл хэдэн жил ч байсан чадна.",
+    "Намайг хүлээж байгаа гэж бодолгүй урдах мөрөөдлөө биелүүлээрэй.",
+    "Энэ дэлхийд чамайг гайхалтай гэж боддог хүн байдгийг л мэдээсэй гэж хүслээ.",
+    "Шинэ жилийн мэнд.",
+    "Энэ бяцхан захиа арай оройтож очсон ч гэсэн, Зул сарын баярын мэнд.",
+    "Дулаан сэтгэлээр,\nБилгүүн."
+  ];
+  let letterDone = false, typingLine = null;
+
+  function initLetter() {
+    const box = $("#letterText");
+    const lines = LETTER.map((text) => {
+      const p = document.createElement("p");
+      const typed = document.createElement("span");
+      const rest = document.createElement("span");
+      p.setAttribute("aria-label", text);
+      rest.className = "rest";
+      rest.textContent = text; // hidden text reserves space, so nothing jumps
+      p.append(typed, rest);
+      box.append(p);
+      return { p, typed, rest, text };
+    });
+    async function type() {
+      for (const line of lines) {
+        typingLine = line.typed;
+        line.typed.classList.add("typing");
+        for (let i = 1; i <= line.text.length; i++) {
+          line.typed.textContent = line.text.slice(0, i);
+          line.rest.textContent = line.text.slice(i);
+          const ch = line.text[i - 1];
+          await wait(reduced ? 0 : ",".includes(ch) ? 260 : ".".includes(ch) ? 420 : 42);
+        }
+        line.typed.classList.remove("typing");
+        await wait(reduced ? 0 : 550);
+      }
+      letterDone = true;
+    }
+    const observer = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      observer.disconnect();
+      setTimeout(type, 900);
+    }, { threshold: 0.2 });
+    observer.observe($(".paper"));
+  }
+
+  /* ---------- Santa's journey: layered parallax ---------- */
+  function drawReindeer(ctx, x, y, phase) {
+    ctx.save();
+    ctx.translate(x, y + Math.sin(phase) * 3);
+    ctx.rotate(Math.sin(phase + 0.8) * 0.05);
+    ctx.lineCap = "round";
+    ctx.lineWidth = 3.4;
+    [[-15, 0], [-10, 2.4], [12, 3.4], [17, 5.2]].forEach(([hip, offset]) => {
+      const swing = Math.sin(phase + offset);
+      const kneeX = hip + swing * 10, kneeY = 15;
+      ctx.beginPath(); ctx.moveTo(hip, 4); ctx.lineTo(kneeX, kneeY);
+      ctx.lineTo(kneeX + swing * 8 - 4, kneeY + 12 - Math.abs(swing) * 4); ctx.stroke();
+    });
+    ctx.beginPath(); ctx.ellipse(0, 0, 23, 10, 0, 0, 7); ctx.fill();
+    ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(16, -3); ctx.lineTo(27, -18); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(32, -19, 9, 5, 0.3, 0, 7); ctx.fill();
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(28, -23); ctx.quadraticCurveTo(22, -36, 30, -44);
+    ctx.moveTo(25, -33); ctx.lineTo(18, -38);
+    ctx.moveTo(27, -38); ctx.lineTo(36, -42);
+    ctx.moveTo(30, -23); ctx.quadraticCurveTo(36, -32, 42, -34);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-21, -5); ctx.lineTo(-29, -10); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSleigh(ctx, t) {
+    ctx.lineWidth = 3;
+    ctx.beginPath(); // runner
+    ctx.moveTo(-55, 24); ctx.lineTo(28, 24); ctx.quadraticCurveTo(46, 23, 42, 8); ctx.stroke();
+    ctx.beginPath(); // body
+    ctx.moveTo(-54, -18); ctx.quadraticCurveTo(-48, 2, -26, 0); ctx.lineTo(18, 0);
+    ctx.quadraticCurveTo(30, -2, 34, -16); ctx.quadraticCurveTo(40, 12, 20, 17);
+    ctx.lineTo(-38, 17); ctx.quadraticCurveTo(-58, 12, -54, -18); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-30, -10, 16, 15, -0.3, 0, 7); ctx.fill(); // sack
+    ctx.beginPath(); ctx.ellipse(1, -8, 11, 14, 0.1, 0, 7); ctx.fill(); // Santa
+    ctx.beginPath(); ctx.arc(4, -28, 8, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-3, -32); ctx.quadraticCurveTo(0, -48, -18, -40 + Math.sin(t * 5) * 3);
+    ctx.lineTo(11, -33); ctx.fill();
+    ctx.beginPath(); ctx.arc(-18, -40 + Math.sin(t * 5) * 3, 3, 0, 7); ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(5, -13); ctx.lineTo(20, -10); ctx.stroke();
+  }
+
+  function initJourney() {
+    const canvas = $("#journeyCanvas");
+    let view, stars, clouds, pines, snow, trail = [], travel = 0.25;
+    const ridge = (x, base, amp, f) => base - amp * (Math.abs(Math.sin(x * f)) * 0.7 + Math.sin(x * f * 2.7 + 1) * 0.3);
+    const resize = () => {
+      view = fit(canvas);
+      const { w, h } = view, r = seeded(8128);
+      stars = Array.from({ length: small() ? 60 : 130 }, () => ({ x: r() * w, y: r() * h * 0.62, s: r() * 1.4 + 0.3, p: r() * 6 }));
+      clouds = Array.from({ length: 5 }, (_, i) => ({ x: r() * w, y: h * (0.16 + r() * 0.34), w: 110 + r() * 180, v: 4 + i * 2 }));
+      pines = Array.from({ length: Math.ceil(w / 46) + 2 }, (_, i) => ({ x: i * 46 + r() * 26, h: 60 + r() * h * 0.16 }));
+      snow = Array.from({ length: small() ? 50 : 100 }, () => ({ x: r() * w, y: r() * h, s: r() * 2 + 0.5, v: 20 + r() * 40 }));
+      trail = [];
+    };
+    resize();
+    addEventListener("resize", resize);
+
+    function mountains(ctx, w, h, base, amp, f, shift, fill, cap) {
+      ctx.beginPath(); ctx.moveTo(0, h);
+      for (let x = 0; x <= w + 6; x += 6) ctx.lineTo(x, ridge(x + shift, base, amp, f));
+      ctx.lineTo(w, h);
+      const g = ctx.createLinearGradient(0, base - amp, 0, base);
+      g.addColorStop(0, cap); g.addColorStop(0.7, fill);
+      ctx.fillStyle = g; ctx.fill();
+    }
+
+    animateWhenVisible(canvas, (t, dt) => {
+      const { ctx, w, h } = view;
+      ctx.clearRect(0, 0, w, h);
+      // Layer 1: distant stars
+      ctx.fillStyle = "#FFF8ED";
+      for (const s of stars) {
+        ctx.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(t * 0.8 + s.p));
+        ctx.fillRect(s.x, s.y, s.s, s.s);
+      }
+      // Layer 2: slow clouds
+      ctx.globalAlpha = 1;
+      for (const c of clouds) {
+        c.x = c.x > w + c.w ? -c.w : c.x + c.v * dt;
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, c.w);
+        g.addColorStop(0, "rgba(168,185,206,.17)"); g.addColorStop(1, "rgba(168,185,206,0)");
+        ctx.save(); ctx.translate(c.x, c.y); ctx.scale(1, 0.24);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, c.w, 0, 7); ctx.fill(); ctx.restore();
+      }
+      // Layer 5 is painted here so Santa flies in front of the peaks.
+      mountains(ctx, w, h, h * 0.82, h * 0.26, 0.0062, t * 2, "#202b47", "#a8b9ce");
+      mountains(ctx, w, h, h * 0.91, h * 0.19, 0.0097, t * 6 + 300, "#151d34", "#7d8fab");
+      // Layer 3: snowfall
+      ctx.fillStyle = "#FFF8ED";
+      ctx.globalAlpha = 0.6;
+      for (const f of snow) {
+        f.y = (f.y + f.v * dt) % h;
+        ctx.beginPath(); ctx.arc(f.x + Math.sin(t + f.v) * 8, f.y, f.s * 0.7, 0, 7); ctx.fill();
+      }
+      // Layer 4: Santa, reindeer and golden trail
+      const scale = clamp(w / 850, 0.6, 1.25);
+      const length = 430 * scale;
+      travel = (travel + (reduced ? 0 : dt / 24)) % 1;
+      const x = reduced ? w / 2 - length / 3 : travel * (w + length * 1.4) - length;
+      const y = h * 0.42 + Math.sin(travel * 9) * h * 0.06;
+      if (!reduced) {
+        trail.push({ x: x - 45 * scale + rand(-4, 4), y: y + 16 * scale + rand(-7, 7), life: 1 });
+        trail = trail.filter((p) => (p.life -= dt / 2.8) > 0 && p.x <= x);
+      }
+      ctx.fillStyle = "#F1DFBD";
+      for (const p of trail) {
+        p.y += 6 * dt;
+        ctx.globalAlpha = p.life * 0.7;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.4 * p.life, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = ctx.strokeStyle = "#070a14";
+      ctx.shadowColor = "#e8c67f";
+      ctx.shadowBlur = 9;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(20, -10);
+      for (let i = 0; i < 3; i++) ctx.quadraticCurveTo(80 + i * 85, 14, 118 + i * 85, -6);
+      ctx.strokeStyle = "#C9A96E"; ctx.stroke();
+      ctx.strokeStyle = "#070a14";
+      drawSleigh(ctx, t);
+      for (let i = 0; i < 3; i++) drawReindeer(ctx, 112 + i * 85, -2, t * 7 + i * 1.3);
+      ctx.restore();
+      // Layer 6: foreground pines
+      ctx.fillStyle = "#060912";
+      ctx.fillRect(0, h - 22, w, 22);
+      for (const p of pines) {
+        const sway = Math.sin(t * 0.6 + p.x) * 2;
+        for (let i = 0; i < 4; i++) {
+          const top = h - p.h + i * p.h * 0.2, half = 9 + i * 8;
+          ctx.beginPath(); ctx.moveTo(p.x + sway * (1 - i / 4), top);
+          ctx.lineTo(p.x + half, top + p.h * 0.36); ctx.lineTo(p.x - half, top + p.h * 0.36); ctx.fill();
+        }
+      }
+    });
+  }
+
+  /* ---------- Midnight: real Ulaanbaatar time and quiet fireworks ---------- */
+  // Add ?preview to the address to rehearse midnight yourself. Visitors never see it.
+  const preview = new URLSearchParams(location.search).has("preview");
+  const timeFormat = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Ulaanbaatar", hourCycle: "h23",
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit"
+  });
+  let isNewYear = false;
+
+  function initClock() {
+    const el = $("#clock"), banner = $("#newyear");
+    let previewSeen = 0;
+    new IntersectionObserver(([e]) => {
+      if (preview && e.isIntersecting && !previewSeen) previewSeen = Date.now();
+    }, { threshold: 0.5 }).observe($("#midnight"));
+    const tick = () => {
+      const parts = Object.fromEntries(timeFormat.formatToParts(new Date()).map((p) => [p.type, p.value]));
+      el.textContent = `${parts.hour}:${parts.minute}:${parts.second}`;
+      isNewYear = +parts.year >= 2027 || (preview && previewSeen > 0 && Date.now() - previewSeen > 6000);
+      banner.classList.toggle("in", isNewYear);
+      setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+    };
+    tick();
+  }
+
+  function initFireworks() {
+    const canvas = $("#fireworks");
+    let view, sparks = [], next = 0;
+    const resize = () => { view = fit(canvas); };
+    resize();
+    addEventListener("resize", resize);
+    animateWhenVisible(canvas, (t, dt) => {
+      const { ctx, w, h } = view;
+      ctx.clearRect(0, 0, w, h);
+      if (isNewYear && !reduced && t > next) {
+        next = t + rand(1.1, 2.4);
+        const x = rand(w * 0.12, w * 0.88), y = rand(h * 0.18, h * 0.42);
+        const color = Math.random() < 0.5 ? "#C9A96E" : "#F1DFBD";
+        const count = small() ? 34 : 56, speed = rand(38, 70);
+        for (let i = 0; i < count; i++) {
+          const a = (i / count) * Math.PI * 2, v = speed * rand(0.65, 1);
+          sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color });
+        }
+      }
+      ctx.lineWidth = 1.4;
+      sparks = sparks.filter((s) => (s.life -= dt / 2.6) > 0);
+      for (const s of sparks) {
+        s.vx *= 1 - 0.7 * dt;
+        s.vy = s.vy * (1 - 0.7 * dt) + 16 * dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        ctx.globalAlpha = s.life * 0.85;
+        ctx.strokeStyle = s.color;
+        ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 0.12, s.y - s.vy * 0.12); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  /* ---------- Scroll reveals and the self-unfolding tour ---------- */
+  function initReveals() {
+    const observer = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); observer.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    $$(".reveal").forEach((el) => observer.observe(el));
+  }
+
+  async function autoJourney() {
+    if (reduced) return;
+    let taken = false, last = 0;
+    // A tap only starts the music; scrolling hands the pace to the visitor.
+    ["wheel", "touchmove", "keydown"].forEach((e) =>
+      addEventListener(e, () => { taken = true; }, { passive: true, once: true }));
+
+    const glide = (target) => new Promise((done) => {
+      const from = scrollY, to = clamp(target, 0, document.documentElement.scrollHeight - innerHeight);
+      const start = performance.now(), ms = 3200;
+      const step = (now) => {
+        const p = clamp((now - start) / ms, 0, 1);
+        if (taken || now - last < 0) return done();
+        last = now;
+        scrollTo(0, from + (to - from) * (0.5 - Math.cos(Math.PI * p) / 2));
+        p < 1 ? requestAnimationFrame(step) : done();
+      };
+      requestAnimationFrame(step);
+    });
+    const top = (id) => $(id).getBoundingClientRect().top + scrollY;
+    const visit = async (id, stay) => {
+      if (taken) return;
+      const el = $(id), extra = Math.max(0, (el.offsetHeight - innerHeight) / 2);
+      await glide(top(id) + extra);
+      await wait(stay);
+    };
+
+    await wait(13000);
+    await visit("#sky", 13000);
+    await visit("#story", 0);
+    while (!storyDone && !taken) await wait(500);
+    await visit("#card", 9000);
+    if (taken) return;
+    await glide(top("#letter"));
+    // Follow the writing so the current line never slips below the screen.
+    while (!letterDone && !taken) {
+      await wait(400);
+      if (!typingLine) continue;
+      const over = typingLine.getBoundingClientRect().bottom - innerHeight * 0.72;
+      if (over > 0) scrollBy({ top: over, behavior: "smooth" });
+    }
+    await wait(7000);
+    await visit("#journey", 15000);
+    await visit("#midnight", 0);
+  }
+
+  history.scrollRestoration = "manual";
+  scrollTo(0, 0);
+  $$("[data-town]").forEach(buildTown);
+  initReveals();
+  initSnow();
+  initStars();
+  typeWhisper();
+  initAsciiSky();
+  initStory();
+  initLetter();
+  initJourney();
+  initClock();
+  initFireworks();
+  autoJourney();
+})();
+</script>
+</body>
+</html>
